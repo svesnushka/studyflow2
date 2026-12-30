@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Питомец — StudyFlow{% endblock %}
+
+{% block content %}
+<h1>Питомец Кодик</h1>
+<p class="lead">Кодик растёт, когда ты учишься: за уроки, задачи и фокус он получает опыт.</p>
+
+<div class="card pet-card">
+  <div class="pet-face" id="petFace">🐣</div>
+  <h2 id="petName">{{ state.pet.name }}</h2>
+
+  <dl class="pet-stats">
+    <dt>Уровень</dt>
+    <dd id="petLevel">{{ state.pet.level }}</dd>
+    <dt>Состояние</dt>
+    <dd id="petMood">{{ state.pet.mood }}</dd>
+    <dt>Опыт</dt>
+    <dd id="petXp">{{ state.xp }} XP</dd>
+  </dl>
+
+  <div class="rename-block">
+    <label for="newName">Переименовать питомца</label>
+    <input type="text" id="newName" maxlength="24" placeholder="Новое имя">
+    <button class="btn" id="renameBtn">Сохранить</button>
+  </div>
+
+  <p class="muted" id="petMessage"></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/pet.js') }}"></script>
+{% endblock %}

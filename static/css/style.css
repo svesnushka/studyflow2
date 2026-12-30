@@ -1,0 +1,484 @@
+/* StudyFlow — общие стили + адаптив под телефон */
+
+:root {
+  --bg: #f4f6fb;
+  --card: #ffffff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --accent: #4f46e5;
+  --accent-2: #6366f1;
+  --border: #e5e7eb;
+  --done: #059669;
+  --danger: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+/* ---------- Шапка и навигация ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar .logo {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.topbar .nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.topbar .nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+.topbar .nav a:hover {
+  background: #eef2ff;
+  color: var(--accent);
+}
+
+.xp-badge {
+  margin-left: auto;
+  background: var(--accent);
+  color: #fff;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Контейнер и типографика ---------- */
+
+.container {
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0 0 8px;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 8px;
+}
+
+.lead {
+  color: var(--muted);
+  margin: 0 0 20px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.done {
+  color: var(--done);
+  font-weight: 600;
+}
+
+/* ---------- Карточки и сетка ---------- */
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.grid .card {
+  margin-bottom: 0;
+}
+
+/* ---------- Кнопки ---------- */
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.btn:hover {
+  background: var(--accent-2);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ---------- Главная ---------- */
+
+.quick .btn {
+  margin: 0 8px 8px 0;
+}
+
+.pet-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+}
+
+.pet-emoji {
+  font-size: 1.6rem;
+}
+
+.course-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.course-list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-list li:last-child {
+  border-bottom: none;
+}
+
+.course-list a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.course-list a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Курсы ---------- */
+
+.course-block {
+  scroll-margin-top: 80px;
+}
+
+.lesson-list {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+}
+
+.lesson-item {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+}
+
+.lesson-item details {
+  padding: 0;
+}
+
+.lesson-item summary {
+  cursor: pointer;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #fafbff;
+  list-style: none;
+}
+
+.lesson-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.lesson-item summary::before {
+  content: "▸";
+  color: var(--accent);
+  margin-right: 6px;
+  transition: transform 0.15s ease;
+}
+
+.lesson-item details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.lesson-title {
+  font-weight: 600;
+  flex: 1;
+}
+
+.lesson-text {
+  white-space: pre-wrap;
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.92rem;
+}
+
+.lesson-done-btn {
+  margin: 12px 14px 14px;
+}
+
+.lesson-item details > .done {
+  margin: 12px 14px 14px;
+  display: block;
+}
+
+/* ---------- Канбан ---------- */
+
+.task-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.task-form input {
+  flex: 1 1 200px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+.kanban {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.column {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+}
+
+.column h2 {
+  font-size: 1rem;
+  margin: 0 0 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.column .list {
+  flex: 1;
+  min-height: 120px;
+}
+
+.column.drag-over {
+  background: #eef2ff;
+  border-color: var(--accent);
+}
+
+.task {
+  background: #eef2ff;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: grab;
+  word-break: break-word;
+  font-size: 0.95rem;
+}
+
+.task:active {
+  cursor: grabbing;
+}
+
+.task .del {
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--muted);
+  padding: 0 4px;
+}
+
+.task .del:hover {
+  color: var(--danger);
+}
+
+.empty-hint {
+  color: var(--muted);
+  font-size: 0.85rem;
+  padding: 8px 2px;
+}
+
+/* ---------- Таймер ---------- */
+
+.timer-card {
+  text-align: center;
+}
+
+.time-display {
+  font-size: 3.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+/* ---------- Питомец ---------- */
+
+.pet-card {
+  text-align: center;
+}
+
+.pet-face {
+  font-size: 4.5rem;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.pet-stats {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 16px;
+  max-width: 260px;
+  margin: 16px auto;
+  text-align: left;
+}
+
+.pet-stats dt {
+  color: var(--muted);
+}
+
+.pet-stats dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.rename-block {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.rename-block label {
+  width: 100%;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.rename-block input {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  max-width: 180px;
+}
+
+/* ---------- Подвал ---------- */
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.82rem;
+  padding: 16px;
+}
+
+/* ---------- Адаптив под телефон ---------- */
+
+@media (max-width: 720px) {
+  .kanban {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar {
+    padding: 10px 12px;
+  }
+
+  .topbar .nav a {
+    padding: 6px 8px;
+    font-size: 0.9rem;
+  }
+
+  .xp-badge {
+    font-size: 0.8rem;
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+
+  h1 {
+    font-size: 1.35rem;
+  }
+
+  .time-display {
+    font-size: 2.6rem;
+  }
+
+  .pet-face {
+    font-size: 3.5rem;
+  }
+}

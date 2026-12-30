@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Главная — StudyFlow{% endblock %}
+
+{% block content %}
+<h1>Привет! Готов учиться?</h1>
+<p class="lead">Это твой помощник для самостоятельной учёбы: курсы, задачи, таймер и питомец Кодик.</p>
+
+<div class="grid">
+  <section class="card">
+    <h2>Прогресс</h2>
+    <p>Опыт: <strong>{{ state.xp }} XP</strong></p>
+    <p>Пройдено уроков: <strong>{{ state.lessons_done|length }}</strong></p>
+    <p>Задач в работе: <strong>{{ state.tasks|selectattr('status', 'equalto', 'doing')|list|length }}</strong></p>
+    <p>Минут таймера: <strong>{{ state.focus_minutes }}</strong></p>
+  </section>
+
+  <section class="card">
+    <h2>Питомец</h2>
+    <p class="pet-line">
+      <span class="pet-emoji">🐣</span>
+      <strong>{{ state.pet.name }}</strong>
+    </p>
+    <p>Уровень: <strong>{{ state.pet.level }}</strong></p>
+    <p>Состояние: <strong>{{ state.pet.mood }}</strong></p>
+    <a class="btn" href="/pet">Открыть питомца</a>
+  </section>
+
+  <section class="card quick">
+    <h2>Быстрые переходы</h2>
+    <a class="btn" href="/courses">Курсы</a>
+    <a class="btn" href="/kanban">Канбан</a>
+    <a class="btn" href="/timer">Таймер</a>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Курсы</h2>
+  <ul class="course-list">
+    {% for c in courses %}
+      <li>
+        <a href="/courses#{{ c.id }}">{{ c.title }}</a>
+        — {{ c.lessons|length }} урок(ов)
+        <span class="muted">{{ c.description }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Таймер — StudyFlow{% endblock %}
+
+{% block content %}
+<h1>Таймер</h1>
+<p class="lead">Работай 25 минут, затем сделай перерыв. За каждую минуту таймера — 2 XP.</p>
+
+<div class="card timer-card">
+  <div id="timeDisplay" class="time-display">25:00</div>
+  <div class="timer-buttons">
+    <button class="btn" id="startBtn">Старт</button>
+    <button class="btn" id="pauseBtn">Пауза</button>
+    <button class="btn" id="resetBtn">Сброс</button>
+  </div>
+  <p class="muted">Минут таймера за сессию: <strong id="focusMinutes">0</strong></p>
+  <p class="muted">Всего минут таймера: <strong>{{ state.focus_minutes }}</strong></p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/timer.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Достижения — StudyFlow{% endblock %}
+
+{% block content %}
+<h1>Достижения</h1>
+<p class="lead">Открывай достижения за учёбу. Каждое даёт XP один раз.</p>
+
+<div class="card">
+  <p>
+    Открыто: <strong id="achCount">{{ state.achievements|length }}</strong>
+    из <strong>{{ state.all_achievements|length }}</strong>
+  </p>
+  <p class="muted">Открытые достижения остаются навсегда и не сбрасываются.</p>
+</div>
+
+<div class="badges" id="achievementsList">
+  {% for a in state.all_achievements %}
+    <div class="badge {% if a.id in state.achievements %}badge-unlocked{% else %}badge-locked{% endif %}"
+         data-achievement-id="{{ a.id }}">
+      <span class="badge-icon">{% if a.id in state.achievements %}🏆{% else %}🔒{% endif %}</span>
+      <span class="badge-title">{{ a.title }}</span>
+      <span class="badge-xp">+{{ a.xp }} XP</span>
+      <span class="badge-desc">{{ a.description }}</span>
+    </div>
+  {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/achievements.js') }}"></script>
+{% endblock %}

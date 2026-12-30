@@ -1,0 +1,48 @@
+# Виртуальные окружения
+.venv/
+venv/
+env/
+ENV/
+
+# Python-кеш и скомпилированные файлы
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# База данных SQLite (локальный прогресс)
+studyflow.db
+*.sqlite
+*.sqlite3
+
+# Настройки VS Code (личные)
+.vscode/
+
+# Переменные окружения
+.env
+.env.*
+
+# Дистрибутивы и упаковка
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Логи
+*.log
+
+# Системные файлы Windows / macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Временные файлы редакторов
+*.swp
+*.swo
+*~
